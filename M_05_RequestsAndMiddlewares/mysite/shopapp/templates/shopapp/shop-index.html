@@ -1,0 +1,37 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Shop index
+{% endblock %}
+
+{% block body %}
+
+<p>
+    <h3>First filter:</h3>
+    <ul>
+        {% for name, price in products %}
+            <li>{{ name }} for ${{ price }}</li>
+            {% if name|length_is:'7' %}
+                <span>Lucky product</span>
+            {% endif %}
+        {% empty %}
+            No products here
+        {% endfor %}
+    </ul>
+</div>
+
+<div>
+    <h3>Second filter:</h3>
+    <ul>
+        {{ cars|unordered_list }}
+    </ul>
+</div>
+
+<div>
+    <h3>Third filter:</h3>
+    <ul>
+        Random product: {{ products|random }}
+    </ul>
+</div>
+
+{% endblock %}
