@@ -1,12 +1,31 @@
 from django.urls import path
+from .views import (
+    ShopIndexView,
+    GroupsListView,
+    CarsDetailsView,
+    CarsListView,
+    OrdersListView,
+    OrderDetailView,
+    CarsCreateView,
+    CarsUpdateView,
+    CarsDeleteView,
+    OrdersCreateView,
+    OrdersUpdateView,
+    OrdersDeleteView,
+)
 
-from .views import shop_index, groups_list, products_list, orders_list
-
-app_name = "shopapp"
-
+app_name = 'shopapp'
 urlpatterns = [
-    path("", shop_index, name="index"),
-    path("groups/", groups_list, name="groups_list"),
-    path("products/", products_list, name="products_list"),
-    path("orders/", orders_list, name="orders_list"),
+    path("", ShopIndexView.as_view(), name='index'),
+    path("groups/", GroupsListView.as_view(), name='groups_list'),
+    path("cars/", CarsListView.as_view(), name='cars_list'),
+    path("cars/create/", CarsCreateView.as_view(), name='create_car'),
+    path("cars/<int:pk>", CarsDetailsView.as_view(), name='car_details'),
+    path("cars/<int:pk>/update", CarsUpdateView.as_view(), name='car_details_update'),
+    path("cars/<int:pk>/archive", CarsDeleteView.as_view(), name='car_delete'),
+    path("orders/", OrdersListView.as_view(), name='orders_list'),
+    path("orders/create/", OrdersCreateView.as_view(), name='create_order'),
+    path("orders/<int:pk>", OrderDetailView.as_view(), name='order_details'),
+    path("orders/<int:pk>/update/", OrdersUpdateView.as_view(), name='order_update'),
+    path("orders/<int:pk>/delete/", OrdersDeleteView.as_view(), name='order_delete'),
 ]
