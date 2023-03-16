@@ -62,11 +62,18 @@ class CarsCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class CarsUpdateView(PermissionRequiredMixin, UpdateView):
-    permission_required = 'shopapp.change_cars'
+class CarsUpdateView(UserPassesTestMixin, UpdateView):
     model = Cars
     fields = 'name', 'price', 'description', 'discount'
     template_name_suffix = '_update_form'
+
+    def test_func(self):
+        req_perms = [
+            'shopapp.change_cars',
+        ]
+        if self.request.user == self.get_object().created_by:
+            return self.request.user == self.get_object().created_by
+        return self.request.user.has_perms(req_perms)
 
     def get_success_url(self):
         return reverse(
@@ -75,17 +82,17 @@ class CarsUpdateView(PermissionRequiredMixin, UpdateView):
         )
 
 
-class CarsDeleteView(PermissionRequiredMixin, DeleteView):
-    permission_required = 'shopapp.delete_cars'
+class CarsDeleteView(UserPassesTestMixin, DeleteView):
     model = Cars
     success_url = reverse_lazy('shopapp:cars_list')
 
-    def form_valid(self, form):
-        success_url = self.get_success_url()
-        self.object.archived = True
-        self.object.save()
-        return HttpResponseRedirect(success_url)
-
+    def test_func(self):
+        req_perms = [
+            'shopapp.delete_cars',
+        ]
+        if self.request.user == self.get_object().created_by:
+            return self.request.user == self.get_object().created_by
+        return self.request.user.has_perms(req_perms)
 
 class OrdersListView(LoginRequiredMixin, ListView):
     queryset = (
