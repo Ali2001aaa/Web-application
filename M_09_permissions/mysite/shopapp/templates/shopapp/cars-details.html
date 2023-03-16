@@ -14,7 +14,7 @@
         <div>Discount: {{ cars.discount }}</div>
         <div>Archived: {{ cars.archived }}</div>
     </div>
-    {% if perms.shopapp.change_cars or perms.shopapp.delete_cars %}
+    {% if perms.shopapp.change_cars or perms.shopapp.delete_cars or cars.created_by_id == user.id %}
         <div>
             <a href="{% url 'shopapp:car_details_update' pk=cars.pk %}">Update car</a>
         </div>

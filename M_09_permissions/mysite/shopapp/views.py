@@ -62,7 +62,8 @@ class CarsCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class CarsUpdateView(UpdateView):
+class CarsUpdateView(PermissionRequiredMixin, UpdateView):
+    permission_required = 'shopapp.change_cars'
     model = Cars
     fields = 'name', 'price', 'description', 'discount'
     template_name_suffix = '_update_form'
@@ -74,7 +75,8 @@ class CarsUpdateView(UpdateView):
         )
 
 
-class CarsDeleteView(DeleteView):
+class CarsDeleteView(PermissionRequiredMixin, DeleteView):
+    permission_required = 'shopapp.delete_cars'
     model = Cars
     success_url = reverse_lazy('shopapp:cars_list')
 
