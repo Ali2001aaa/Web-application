@@ -1,0 +1,115 @@
+from django.contrib.auth.models import User
+from django.test import TestCase
+from django.urls import reverse
+
+from string import ascii_letters
+from random import choices
+
+from shopapp.models import Cars
+from django.conf import settings
+
+
+class CarsCreateViewTestCase(TestCase):
+    def setUp(self) -> None:
+        self.car_name = "".join(choices(ascii_letters, k=10))
+        Cars.objects.filter(name=self.car_name).delete()
+
+    def test_create_car(self):
+        response = self.client.post(
+            reverse('shopapp:create_car'),
+            {
+                'name': self.car_name,
+                'price': '45000',
+                'description': 'Car',
+                'discount': '2',
+            }
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(str(settings.LOGIN_URL), response.url)
+        self.assertTrue(
+            Cars.objects.filter(name=self.car_name).exists()
+        )
+
+
+class CarDetailsViewTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.car = Cars.objects.create(name='Best car')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.car.delete()
+
+    def test_get_car_and_check_content(self):
+        response = self.client.get(
+            reverse('shopapp:car_details', kwargs={'pk': self.car.pk})
+        )
+        self.assertContains(response, self.car.name)
+
+
+class CarsListViewTestCase(TestCase):
+    fixtures = [
+        'cars-fixture.json',
+    ]
+
+    def test_cars(self):
+        response = self.client.get(reverse('shopapp:cars_list'))
+        self.assertQuerysetEqual(
+            qs=Cars.objects.filter(archived=False).all(),
+            values=(c.pk for c in response.context['cars']),
+            transform=lambda c: c.pk,
+        )
+        self.assertTemplateUsed(response, 'shopapp/cars_list.html')
+
+
+class OrdersListViewTestCase(TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.credentials = dict(username='testname', password='testpass')
+        cls.user = User.objects.create_user(**cls.credentials)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+
+    def test_orders_view(self):
+        response = self.client.get(reverse('shopapp:orders_list'))
+        self.assertContains(response, 'Orders')
+
+    def test_orders_view_not_authenticated(self):
+        self.client.logout()
+        response = self.client.get(reverse('shopapp:orders_list'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(str(settings.LOGIN_URL), response.url)
+
+
+class CarsExportViewTestCase(TestCase):
+    fixtures = [
+        'cars-fixture.json',
+    ]
+
+    def test_get_cars_view(self):
+        response = self.client.get(
+            reverse('shopapp:cars_export'),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        cars = Cars.objects.order_by('pk').all()
+        expected_data = [
+            {
+                'pk': car.pk,
+                'name': car.name,
+                'price': str(car.price),
+                'archived': car.archived,
+            }
+            for car in cars
+        ]
+        cars_data = response.json()
+        self.assertEqual(
+            cars_data['cars'],
+            expected_data
+        )

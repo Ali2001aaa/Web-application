@@ -1,0 +1,24 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Shop index
+{% endblock %}
+
+{% block body %}
+
+    <h3>First filter:</h3>
+        <div>
+            <h3>Second filter:</h3>
+            <ul>
+                {{ cars|unordered_list }}
+            </ul>
+        </div>
+
+        <div>
+            <h3>Third filter:</h3>
+            <ul>
+                Random product: {{ cars|random }}
+            </ul>
+        </div>
+
+{% endblock %}

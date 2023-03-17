@@ -1,0 +1,32 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Cars list
+{% endblock %}
+
+{% block body %}
+    <h1>
+        Cars
+    </h1>
+    {% if not cars %}
+    <h2>No cars</h2>
+    {% else %}
+        <div>
+            {% for car in cars %}
+            <div>
+                <p><a href="{% url 'shopapp:car_details' pk=car.pk %}">Name: {{ car.name }}</a> </p>
+                <p>Price: {{ car.price }}</p>
+                <p>Discount: {% firstof car.discount 'No discount' %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if perms.shopapp.add_cars %}
+        <div>
+            <a href="{% url 'shopapp:create_car' %}">
+                Create a new car
+            </a>
+        </div>
+    {% endif %}
+{% endblock %}
