@@ -1,8 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
 
-import json
-
 
 class GetCookieViewTestCase(TestCase):
     def test_get_cookie_view(self):
