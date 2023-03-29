@@ -32,7 +32,8 @@ class CarsCreateViewTestCase(TestCase):
 class CarDetailsViewTestCase(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.car = Cars.objects.create(name='Best car')
+        cls.user = User.objects.create_user("username")
+        cls.car = Cars.objects.create(name='Best car', created_by_id=cls.user.id)
 
     @classmethod
     def tearDownClass(cls):
@@ -40,49 +41,49 @@ class CarDetailsViewTestCase(TestCase):
 
     def test_get_car_and_check_content(self):
         response = self.client.get(
-            reverse('shopapp:car_details', kwargs={'pk': self.car.pk, 'user': self.user})
+            reverse('shopapp:car_details', kwargs={'pk': self.car.pk})
         )
-        self.assertContains(response, self.car.name, self.user)
+        self.assertContains(response, self.car.name)
 
 
-# class CarsListViewTestCase(TestCase):
-#     fixtures = [
-#         'cars-fixture.json',
-#     ]
-#
-#     def test_cars(self):
-#         response = self.client.get(reverse('shopapp:cars_list'))
-#         self.assertQuerysetEqual(
-#             qs=Cars.objects.filter(archived=False).all(),
-#             values=(c.pk for c in response.context['cars']),
-#             transform=lambda c: c.pk,
-#         )
-#         self.assertTemplateUsed(response, 'shopapp/cars_list.html')
-#
+class CarsListViewTestCase(TestCase):
+    fixtures = [
+        'cars-fixture.json',
+    ]
 
-# class OrdersListViewTestCase(TestCase):
-#
-#     @classmethod
-#     def setUpClass(cls):
-#         cls.credentials = dict(username='testname', password='testpass')
-#         cls.user = User.objects.create_user(**cls.credentials)
-#
-#     @classmethod
-#     def tearDownClass(cls):
-#         cls.user.delete()
-#
-#     def setUp(self) -> None:
-#         self.client.force_login(self.user)
-#
-#     def test_orders_view(self):
-#         response = self.client.get(reverse('shopapp:orders_list'))
-#         self.assertContains(response, 'Orders')
-#
-#     def test_orders_view_not_authenticated(self):
-#         self.client.logout()
-#         response = self.client.get(reverse('shopapp:orders_list'))
-#         self.assertEqual(response.status_code, 302)
-#         self.assertIn(str(settings.LOGIN_URL), response.url)
+    def test_cars(self):
+        response = self.client.get(reverse('shopapp:cars_list'))
+        self.assertQuerysetEqual(
+            qs=Cars.objects.filter(archived=False).all(),
+            values=(c.pk for c in response.context['cars']),
+            transform=lambda c: c.pk,
+        )
+        self.assertTemplateUsed(response, 'shopapp/cars_list.html')
+
+
+class OrdersListViewTestCase(TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.credentials = dict(username='testname', password='testpass')
+        cls.user = User.objects.create_user(**cls.credentials)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+
+    def test_orders_view(self):
+        response = self.client.get(reverse('shopapp:orders_list'))
+        self.assertContains(response, 'Orders')
+
+    def test_orders_view_not_authenticated(self):
+        self.client.logout()
+        response = self.client.get(reverse('shopapp:orders_list'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(str(settings.LOGIN_URL), response.url)
 
 
 class CarsExportViewTestCase(TestCase):

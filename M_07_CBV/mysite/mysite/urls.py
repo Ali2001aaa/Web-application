@@ -26,4 +26,5 @@ urlpatterns = [
     path('shop/', include('shopapp.urls')),
     path('/', home),
     path('req/', include('requestdataapp.urls')),
+    path('myauth/', include('myauth.urls')),
 ]
