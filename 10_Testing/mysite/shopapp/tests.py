@@ -1,4 +1,4 @@
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Permission
 from django.test import TestCase
 from django.urls import reverse
 
@@ -88,32 +88,34 @@ class OrdersListViewTestCase(TestCase):
 
 
 class OrderDetailViewTestCase(TestCase):
+
     @classmethod
     def setUpClass(cls):
-        cls.user = User.objects.create_user("username")
-        cls.order = Order.objects.create(user=cls.user)
+        cls.user = User.objects.create(username='test', password='qwerty')
+        permission_order = Permission.objects.get(codename='view_order')
+        cls.user.user_permissions.add(permission_order)
 
     @classmethod
     def tearDownClass(cls):
-        cls.order.delete()
         cls.user.delete()
 
     def setUp(self) -> None:
         self.client.force_login(self.user)
+        self.order = Order.objects.create(
+            purchase_city='Baku',
+            promo_code='baku123',
+            user=self.user)
+
+    def tearDown(self) -> None:
+        self.order.delete()
 
     def test_order_details(self):
-        response = self.client.get(
-            reverse('shopapp:order_details',
-                    kwargs=
-                    {
-                        'purchase_city': "Baku",
-                        'promocode': 'baku123',
-                        'pk': self.order.pk,
-
-                    }
-                    )
+        response = self.client.get(reverse(
+            'shopapp:order_details',
+            kwargs={'pk': self.order.pk})
         )
-        self.assertContains(response, self.order.pk)
+        self.assertContains(response, self.order.purchase_city)
+        self.assertContains(response, self.order.promo_code)
 
 
 class CarsExportViewTestCase(TestCase):
