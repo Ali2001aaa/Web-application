@@ -91,7 +91,7 @@ class OrderDetailViewTestCase(TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.user = User.objects.create(username='test', password='qwerty')
+        cls.user = User.objects.create(username='username', password='qwerty')
         permission_order = Permission.objects.get(codename='view_order')
         cls.user.user_permissions.add(permission_order)
 
@@ -116,6 +116,7 @@ class OrderDetailViewTestCase(TestCase):
         )
         self.assertContains(response, self.order.purchase_city)
         self.assertContains(response, self.order.promo_code)
+        self.assertTrue(self.order.pk)
 
 
 class CarsExportViewTestCase(TestCase):
