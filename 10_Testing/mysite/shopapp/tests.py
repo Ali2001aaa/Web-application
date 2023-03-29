@@ -49,6 +49,8 @@ class CarDetailsViewTestCase(TestCase):
 
 class CarsListViewTestCase(TestCase):
     fixtures = [
+        'group-fixture.json',
+        'user-fixture.json',
         'cars-fixture.json',
     ]
 
@@ -121,6 +123,8 @@ class OrderDetailViewTestCase(TestCase):
 
 class CarsExportViewTestCase(TestCase):
     fixtures = [
+        'group-fixture.json',
+        'user-fixture.json',
         'cars-fixture.json',
     ]
 
