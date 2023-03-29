@@ -5,7 +5,7 @@ from django.urls import reverse
 from string import ascii_letters
 from random import choices
 
-from shopapp.models import Cars
+from shopapp.models import Cars, Order
 from django.conf import settings
 
 
@@ -38,6 +38,7 @@ class CarDetailsViewTestCase(TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.car.delete()
+        cls.user.delete()
 
     def test_get_car_and_check_content(self):
         response = self.client.get(
@@ -84,6 +85,35 @@ class OrdersListViewTestCase(TestCase):
         response = self.client.get(reverse('shopapp:orders_list'))
         self.assertEqual(response.status_code, 302)
         self.assertIn(str(settings.LOGIN_URL), response.url)
+
+
+class OrderDetailViewTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.user = User.objects.create_user("username")
+        cls.order = Order.objects.create(user=cls.user)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.order.delete()
+        cls.user.delete()
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+
+    def test_order_details(self):
+        response = self.client.get(
+            reverse('shopapp:order_details',
+                    kwargs=
+                    {
+                        'purchase_city': "Baku",
+                        'promocode': 'baku123',
+                        'pk': self.order.pk,
+
+                    }
+                    )
+        )
+        self.assertContains(response, self.order.pk)
 
 
 class CarsExportViewTestCase(TestCase):
