@@ -32,7 +32,8 @@ class CarsCreateViewTestCase(TestCase):
 class CarDetailsViewTestCase(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.car = Cars.objects.create(name='Best car')
+        cls.user = User.objects.create_user("username")
+        cls.car = Cars.objects.create(name='Best car', created_by_id=cls.user.id)
 
     @classmethod
     def tearDownClass(cls):
@@ -40,9 +41,9 @@ class CarDetailsViewTestCase(TestCase):
 
     def test_get_car_and_check_content(self):
         response = self.client.get(
-            reverse('shopapp:car_details', kwargs={'pk': self.car.pk, 'user': self.user})
+            reverse('shopapp:car_details', kwargs={'pk': self.car.pk})
         )
-        self.assertContains(response, self.car.name, self.user)
+        self.assertContains(response, self.car.name)
 
 
 # class CarsListViewTestCase(TestCase):
@@ -87,7 +88,8 @@ class CarDetailsViewTestCase(TestCase):
 
 class CarsExportViewTestCase(TestCase):
     fixtures = [
-        'cars-fixture.json',
+        'user.json',
+        'cars.json',
     ]
 
     def test_get_cars_view(self):
