@@ -1,2 +1,2 @@
-def add_two_numbers(a, b):
+def add_two(a, b):
     return a + b

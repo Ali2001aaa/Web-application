@@ -1,84 +1,75 @@
-from string import ascii_letters
-from random import choices
-
-from django.conf import settings
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Permission
 from django.test import TestCase
 from django.urls import reverse
 
-from shopapp.models import Product
-from shopapp.utils import add_two_numbers
+from string import ascii_letters
+from random import choices
+
+from shopapp.models import Cars, Order
+from django.conf import settings
 
 
-class AddTwoNumbersTestCase(TestCase):
-    def test_add_two_numbers(self):
-        result = add_two_numbers(2, 3)
-        self.assertEqual(result, 5)
-
-
-class ProductCreateViewTestCase(TestCase):
+class CarsCreateViewTestCase(TestCase):
     def setUp(self) -> None:
-        self.product_name = "".join(choices(ascii_letters, k=10))
-        Product.objects.filter(name=self.product_name).delete()
+        self.car_name = "".join(choices(ascii_letters, k=10))
+        Cars.objects.filter(name=self.car_name).delete()
 
-    def test_create_product(self):
+    def test_create_car(self):
         response = self.client.post(
-            reverse("shopapp:product_create"),
+            reverse('shopapp:create_car'),
             {
-                "name": self.product_name,
-                "price": "123.45",
-                "description": "A good table",
-                "discount": "10",
+                'name': self.car_name,
+                'price': '45000',
+                'description': 'Car',
+                'discount': '2',
+                'created_by': 1
             }
         )
-        self.assertRedirects(response, reverse("shopapp:products_list"))
-        self.assertTrue(
-            Product.objects.filter(name=self.product_name).exists()
-        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(str(settings.LOGIN_URL), response.url)
 
 
-class ProductDetailsViewTestCase(TestCase):
+class CarDetailsViewTestCase(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.product = Product.objects.create(name="Best Product")
+        cls.user = User.objects.create_user("username")
+        cls.car = Cars.objects.create(name='Best car', created_by_id=cls.user.id)
 
     @classmethod
     def tearDownClass(cls):
-        cls.product.delete()
+        cls.car.delete()
+        cls.user.delete()
 
-    def test_get_product(self):
+    def test_get_car_and_check_content(self):
         response = self.client.get(
-            reverse("shopapp:product_details", kwargs={"pk": self.product.pk})
+            reverse('shopapp:car_details', kwargs={'pk': self.car.pk})
         )
-        self.assertEqual(response.status_code, 200)
-
-    def test_get_product_and_check_content(self):
-        response = self.client.get(
-            reverse("shopapp:product_details", kwargs={"pk": self.product.pk})
-        )
-        self.assertContains(response, self.product.name)
+        self.assertContains(response, self.car.name)
 
 
-class ProductsListViewTestVase(TestCase):
+class CarsListViewTestCase(TestCase):
     fixtures = [
-        'products-fixture.json',
+        'group-fixture.json',
+        'user-fixture.json',
+        'cars-fixture.json',
     ]
 
-    def test_products(self):
-        response = self.client.get(reverse("shopapp:products_list"))
+    def test_cars(self):
+        response = self.client.get(reverse('shopapp:cars_list'))
         self.assertQuerysetEqual(
-            qs=Product.objects.filter(archived=False).all(),
-            values=(p.pk for p in response.context["products"]),
-            transform=lambda p: p.pk,
+            qs=Cars.objects.filter(archived=False).all(),
+            values=(c.pk for c in response.context['cars']),
+            transform=lambda c: c.pk,
         )
-        self.assertTemplateUsed(response, 'shopapp/products-list.html')
+        self.assertTemplateUsed(response, 'shopapp/cars_list.html')
 
 
 class OrdersListViewTestCase(TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.user = User.objects.create_user(username="bob_test", password="qwerty")
+        cls.credentials = dict(username='testname', password='testpass')
+        cls.user = User.objects.create_user(**cls.credentials)
 
     @classmethod
     def tearDownClass(cls):
@@ -88,38 +79,73 @@ class OrdersListViewTestCase(TestCase):
         self.client.force_login(self.user)
 
     def test_orders_view(self):
-        response = self.client.get(reverse("shopapp:orders_list"))
-        self.assertContains(response, "Orders")
+        response = self.client.get(reverse('shopapp:orders_list'))
+        self.assertContains(response, 'Orders')
 
     def test_orders_view_not_authenticated(self):
         self.client.logout()
-        response = self.client.get(reverse("shopapp:orders_list"))
+        response = self.client.get(reverse('shopapp:orders_list'))
         self.assertEqual(response.status_code, 302)
         self.assertIn(str(settings.LOGIN_URL), response.url)
 
 
-class ProductsExportViewTestCase(TestCase):
+class OrderDetailViewTestCase(TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.user = User.objects.create(username='username', password='qwerty')
+        permission_order = Permission.objects.get(codename='view_order')
+        cls.user.user_permissions.add(permission_order)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+        self.order = Order.objects.create(
+            purchase_city='Baku',
+            promo_code='baku123',
+            user=self.user)
+
+    def tearDown(self) -> None:
+        self.order.delete()
+
+    def test_order_details(self):
+        response = self.client.get(reverse(
+            'shopapp:order_details',
+            kwargs={'pk': self.order.pk})
+        )
+        self.assertContains(response, self.order.purchase_city)
+        self.assertContains(response, self.order.promo_code)
+        self.assertTrue(self.order.pk)
+
+
+class CarsExportViewTestCase(TestCase):
     fixtures = [
-        'products-fixture.json',
+        'group-fixture.json',
+        'user-fixture.json',
+        'cars-fixture.json',
     ]
 
-    def test_get_products_view(self):
+    def test_get_cars_view(self):
         response = self.client.get(
-            reverse("shopapp:products-export"),
+            reverse('shopapp:cars_export'),
         )
+
         self.assertEqual(response.status_code, 200)
-        products = Product.objects.order_by("pk").all()
+        cars = Cars.objects.order_by('pk').all()
         expected_data = [
             {
-                "pk": product.pk,
-                "name": product.name,
-                "price": str(product.price),
-                "archived": product.archived,
+                'pk': car.pk,
+                'name': car.name,
+                'price': str(car.price),
+                'archived': car.archived,
             }
-            for product in products
+            for car in cars
         ]
-        products_data = response.json()
+        cars_data = response.json()
         self.assertEqual(
-            products_data["products"],
-            expected_data,
+            cars_data['cars'],
+            expected_data
         )
