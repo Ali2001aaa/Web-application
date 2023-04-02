@@ -10,7 +10,7 @@ from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import CreateView, ListView, UpdateView, DetailView, TemplateView
 
-from .forms import UserForm
+from .forms import ProfileUpdateForm
 from .models import Profile
 
 
@@ -23,16 +23,22 @@ class UserListView(ListView):
 
 class UserUpdateView(UserPassesTestMixin, UpdateView):
     model = Profile
+    context_object_name = 'users'
     template_name_suffix = '_update_form'
-    form_class = UserForm
+    form_class = ProfileUpdateForm
 
     def test_func(self):
         req_perms = [
             'myauth.change_profile',
         ]
-        if self.request.user == self.get_object().user:
-            return self.request.user.id == self.get_object().user.id
+        if self.request.user == self.get_object().user_id:
+            return self.request.user == self.get_object().user_id
         return self.request.user.has_perms(req_perms)
+
+    def get_context_data(self, **kwargs):
+        context = super(UserUpdateView, self).get_context_data(**kwargs)
+        context['user_form'] = ProfileUpdateForm(instance=self.request.user)
+        return context
 
     def get_success_url(self):
         return reverse(

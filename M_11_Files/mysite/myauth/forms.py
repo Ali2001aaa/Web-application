@@ -2,7 +2,7 @@ from django import forms
 from .models import Profile
 
 
-class UserForm(forms.ModelForm):
+class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = 'user', 'bio', 'avatar'
+        fields = 'avatar', 'bio',

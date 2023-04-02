@@ -1,7 +1,7 @@
 {% extends 'myauth/base.html' %}
 
 {% block title %}
-    User user.username
+    User {{ users.username }}
 {% endblock %}
 
 {% block body %}
@@ -9,8 +9,8 @@
     {% if user.is_authenticated %}
         <h2>Detail</h2>
         <h3>Photo:</h3>
-        {% if users.avatar %}
-            <img src="{{ users.avatar.url }}" alt="{{ users.avatar.name }}">
+        {% if users.profile.avatar %}
+            <img src="{{ users.profile.avatar.url }}" alt="{{ users.profile.avatar.name }}">
         {% else %}
             <p>No photo uploaded yet</p>
         {% endif %}
