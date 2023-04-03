@@ -31,8 +31,8 @@ class UserUpdateView(UserPassesTestMixin, UpdateView):
         req_perms = [
             'myauth.change_profile',
         ]
-        if self.request.user == self.get_object().user_id:
-            return self.request.user == self.get_object().user_id
+        if self.request.user:
+            return True
         return self.request.user.has_perms(req_perms)
 
     def get_context_data(self, **kwargs):

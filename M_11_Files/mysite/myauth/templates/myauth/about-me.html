@@ -20,7 +20,7 @@
         <p>E-mail: {{ user.email }}</p>
         <p>Bio: {{ user.profile.bio }}</p>
         <div>
-            <a href="{% url 'myauth:profile_info_update' pk=user.pk %}">Update info</a>
+            <a href="{% url 'myauth:profile_info_update' pk=user.profile.pk %}">Update info</a>
         </div>
     {% else %}
         <h2>User is anonymous</h2>

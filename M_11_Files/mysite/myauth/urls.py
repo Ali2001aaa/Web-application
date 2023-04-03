@@ -24,9 +24,9 @@ urlpatterns = [
          name='login'),
     path('about-me', AboutMeView.as_view(), name='about-me'),
     path('users/', UserListView.as_view(), name='user-list'),
-    path('users/<int:pk>/update', UserUpdateView.as_view(), name='profile_info_update'),
     path('logout/', MyLogOutView.as_view(), name='logout'),
     path('users/<int:pk>', UserInfoView.as_view(), name='user-info'),
+    path('users/<int:pk>/update', UserUpdateView.as_view(), name='profile_info_update'),
     path('registration/', RegisterView.as_view(), name='registration'),
 
     path('cookie/get/', get_cookie_view, name='cookie_get'),
