@@ -1,0 +1,28 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% trans 'some text' %}
+        {% block title %}
+            Base Title
+        {% endblock %}
+    </title>
+</head>
+<body>
+    {% trans 'Translated one' %}
+    {% get_current_language as LANGUAGE_CODE %}
+    {% get_current_info for LANGUAGE_CODE as lang %}
+    Language code: {{ lang.code }}<br>
+    Name of language: {{ lang.name_local }}<br>
+    Name in English: {{ lang.name }}<br>
+    Bi-directional: {{ lang.bidi }}<br>
+    Name in the active language: {{ lang.name_translated ))
+
+    {% block body %}
+        Base body
+    {% endblock %}
+
+</body>
+</html>
