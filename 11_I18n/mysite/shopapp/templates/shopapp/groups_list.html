@@ -1,23 +1,23 @@
 {% extends 'shopapp/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Groups list
+    {% trans 'Groups list' %}
 {% endblock %}
 
 {% block body %}
-    <h2>Groups:</h2>
+    <h2>{% trans 'Groups:' %}</h2>
     <div>
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit">
-                Create
+                {% trans 'Create' %}
             </button>
         </form>
     </div>
     <div>
         {% if not groups %}
-        <div>No groups</div>
+        <div>{% trans 'No groups' %}</div>
         {% else %}
         <ul>
             {% for group in groups %}

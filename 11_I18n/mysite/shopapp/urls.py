@@ -1,4 +1,5 @@
-from django.urls import path
+from django.urls import path, include
+from django.conf.urls import i18n
 from .views import (
     ShopIndexView,
     GroupsListView,
@@ -18,6 +19,7 @@ from .views import (
 app_name = 'shopapp'
 urlpatterns = [
     path("", ShopIndexView.as_view(), name='index'),
+    path('i18n', include('django.conf.urls.i18n')),
     path("groups/", GroupsListView.as_view(), name='groups_list'),
     path("cars/", CarsListView.as_view(), name='cars_list'),
     path("cars/export/", CarsDataExportView.as_view(), name='cars_export'),

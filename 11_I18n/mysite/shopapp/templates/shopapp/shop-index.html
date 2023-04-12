@@ -1,23 +1,23 @@
 {% extends 'shopapp/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Shop index
+    {% trans 'Shop' %}
 {% endblock %}
 
 {% block body %}
 
-    <h3>First filter:</h3>
+    <h3>{% trans 'First filter:' %}</h3>
         <div>
-            <h3>Second filter:</h3>
+            <h3>{% trans 'Second filter:' %}</h3>
             <ul>
                 {{ cars|unordered_list }}
             </ul>
         </div>
 
         <div>
-            <h3>Third filter:</h3>
+            <h3>{% trans 'Third filter:' %}</h3>
             <ul>
-                Random product: {{ cars|random }}
+                {% trans 'Random product:' %} {{ cars|random }}
             </ul>
         </div>
 

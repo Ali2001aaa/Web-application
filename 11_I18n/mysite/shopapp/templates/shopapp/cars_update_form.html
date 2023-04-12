@@ -1,26 +1,26 @@
 {% extends 'shopapp/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Update car
+    {% trans 'Update car' %}
 {% endblock %}
 
 
 {% block body %}
-  <h1>Update a car details</h1>
+  <h1>{% trans 'Update a car details' %}</h1>
   <div>
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
 
       {{ form.as_p }}
       <button type="submit">
-        Update
+        {% trans 'Update' %}
       </button>
     </form>
   </div>
 
   <div>
     <a href="{% url 'shopapp:car_details' pk=object.pk %}">
-      Back to car #{{ object.pk }}
+      {% trans 'Back to car' %} #{{ object.pk }}
     </a>
   </div>
 {% endblock %}

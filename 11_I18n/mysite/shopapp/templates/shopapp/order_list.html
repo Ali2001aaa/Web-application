@@ -1,27 +1,27 @@
 {% extends 'shopapp/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Orders list
+    {% trans 'Orders list' %}
 {% endblock %}
 
 {% block body %}
-    <h1>Orders:</h1>
+    <h1>{% trans 'Orders:' %}</h1>
     {% if not object_list %}
-    <h2>No orders</h2>
+    <h2>{% trans 'No orders' %}</h2>
     {% else %}
         <div>
             {% for order in object_list %}
                 <div>
-                    <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">Details #{{ order.pk }}</a></p>
-                    <p>Order by {% firstof order.user.first_name order.user.username %}</p>
-                    <p>Promocode: <code>{{ order.promo_code }}</code></p>
-                    <p>Purchase city: {{ order.purchase_city }}</p>
+                    <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">{% trans 'Details' %} #{{ order.pk }}</a></p>
+                    <p>{% trans 'Order by' %} {% firstof order.user.first_name order.user.username %}</p>
+                    <p>{% trans 'Promocode:' %} <code>{{ order.promo_code }}</code></p>
+                    <p>{% trans 'Purchase city:' %} {{ order.purchase_city }}</p>
                     <div>
-                        Cars in order
+                        {% trans 'Cars in order' %}
                     </div>
                     <ul>
                         {% for car in order.cars.all %}
-                        <li>{{ car.name }} for ${{ car.price }}</li>
+                        <li>{{ car.name }} {% trans 'for' %} ${{ car.price }}</li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -31,7 +31,7 @@
 
     <div>
         <a href="{% url 'shopapp:create_order' %}">
-            Create a new order
+            {% trans 'Create a new order' %}
         </a>
     </div>
 {% endblock %}

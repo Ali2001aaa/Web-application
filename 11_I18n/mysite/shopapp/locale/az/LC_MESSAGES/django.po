@@ -1,0 +1,256 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-12 12:54+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\templates\shopapp\base.html:13
+msgid "Translated one"
+msgstr "Tərcümə edilmiş"
+
+#: .\templates\shopapp\base.html:24
+msgid "Welcome to our page"
+msgstr "Bizim səhifəyə xoş gəlmişsiniz"
+
+#: .\templates\shopapp\cars-details.html:4
+#: .\templates\shopapp\cars-details.html:9
+msgid "Car"
+msgstr "Avtomobil"
+
+#: .\templates\shopapp\cars-details.html:12
+msgid "Description:"
+msgstr "Təsvir:"
+
+#: .\templates\shopapp\cars-details.html:13
+#: .\templates\shopapp\cars_list.html:19
+msgid "Price:"
+msgstr "Qiymət:"
+
+#: .\templates\shopapp\cars-details.html:14
+#: .\templates\shopapp\cars_list.html:20
+msgid "Discount:"
+msgstr "Endirim:"
+
+#: .\templates\shopapp\cars-details.html:15
+msgid "Archived:"
+msgstr ""
+
+#: .\templates\shopapp\cars-details.html:21
+msgid "Images"
+msgstr "Şəkillər"
+
+#: .\templates\shopapp\cars-details.html:29
+msgid "No images uploaded yet"
+msgstr "Şəkil əlavə edilməyib"
+
+#: .\templates\shopapp\cars-details.html:35
+#: .\templates\shopapp\cars_update_form.html:4
+msgid "Update car"
+msgstr "Maşını yenilə"
+
+#: .\templates\shopapp\cars-details.html:38
+msgid "Archive car"
+msgstr "Maşını arxivləşdir"
+
+#: .\templates\shopapp\cars-details.html:42
+#: .\templates\shopapp\cars_form.html:23
+msgid "Back to cars list"
+msgstr "Avtomobil siyahısına qayıt"
+
+#: .\templates\shopapp\cars_confirm_delete.html:4
+msgid "Confirm archive"
+msgstr "Arxivləşməni təsdiqlə"
+
+#: .\templates\shopapp\cars_confirm_delete.html:9
+msgid "Are you sure you want to archive"
+msgstr "Arxivləşdirmək istədiyinizə əminsiniz"
+
+#: .\templates\shopapp\cars_confirm_delete.html:13
+#: .\templates\shopapp\cars_update_form.html:23
+msgid "Back to car"
+msgstr "Avtomobilə qayıt"
+
+#: .\templates\shopapp\cars_confirm_delete.html:22
+msgid "Archive"
+msgstr "Arxivləşdir"
+
+#: .\templates\shopapp\cars_form.html:4
+msgid "Create car"
+msgstr "Avtomobil əlavə et"
+
+#: .\templates\shopapp\cars_form.html:9
+msgid "Create a new car"
+msgstr "Yeni avtomobil əlavə et"
+
+#: .\templates\shopapp\cars_form.html:16
+#: .\templates\shopapp\groups_list.html:14
+#: .\templates\shopapp\order_form.html:16
+msgid "Create"
+msgstr "Əlavə et"
+
+#: .\templates\shopapp\cars_list.html:5
+msgid "Cars list"
+msgstr "Avtomobillərin siyahısı"
+
+#: .\templates\shopapp\cars_list.html:10
+msgid "Cars"
+msgstr "Avtomobillər"
+
+#: .\templates\shopapp\cars_list.html:13
+msgid "No cars"
+msgstr "Avtomobil yoxdur"
+
+#: .\templates\shopapp\cars_list.html:18
+msgid "Name:"
+msgstr "Ad:"
+
+#: .\templates\shopapp\cars_update_form.html:9
+msgid "Update a car details"
+msgstr "Avtomobilin detallarını yenilə"
+
+#: .\templates\shopapp\cars_update_form.html:16
+#: .\templates\shopapp\order_update_form.html:16
+msgid "Update"
+msgstr "Yenilə"
+
+#: .\templates\shopapp\groups_list.html:4
+msgid "Groups list"
+msgstr "Qrupların siyahısı"
+
+#: .\templates\shopapp\groups_list.html:8
+msgid "Groups:"
+msgstr "Qruplar:"
+
+#: .\templates\shopapp\groups_list.html:20
+msgid "No groups"
+msgstr "Qrup yoxdur"
+
+#: .\templates\shopapp\order_confirm_delete.html:4
+msgid "Confirm delete"
+msgstr "Silməyi təsdiqləyin"
+
+#: .\templates\shopapp\order_confirm_delete.html:9
+msgid "Are you sure you want to delete"
+msgstr "Silmək istədiyinizə əminsiniz"
+
+#: .\templates\shopapp\order_confirm_delete.html:13
+#: .\templates\shopapp\order_update_form.html:23
+msgid "Back to order"
+msgstr "Sifarişə qayıt"
+
+#: .\templates\shopapp\order_confirm_delete.html:22
+msgid "Delete"
+msgstr "Silmək"
+
+#: .\templates\shopapp\order_detail.html:4
+#: .\templates\shopapp\order_detail.html:8
+msgid "Order"
+msgstr "Sifariş"
+
+#: .\templates\shopapp\order_detail.html:4
+msgid "details"
+msgstr "detallar"
+
+#: .\templates\shopapp\order_detail.html:10
+#: .\templates\shopapp\order_list.html:16
+msgid "Order by"
+msgstr "Sifariş edilib"
+
+#: .\templates\shopapp\order_detail.html:11
+#: .\templates\shopapp\order_list.html:17
+msgid "Promocode:"
+msgstr "Promokod:"
+
+#: .\templates\shopapp\order_detail.html:12
+#: .\templates\shopapp\order_list.html:18
+msgid "Purchase city:"
+msgstr "Sifariş şəhəri"
+
+#: .\templates\shopapp\order_detail.html:14
+#: .\templates\shopapp\order_list.html:20
+msgid "Cars in order"
+msgstr "Sifarişdəki avtomobillər"
+
+#: .\templates\shopapp\order_detail.html:18
+#: .\templates\shopapp\order_list.html:24
+msgid "for"
+msgstr "görə"
+
+#: .\templates\shopapp\order_detail.html:23
+#: .\templates\shopapp\order_update_form.html:4
+msgid "Update order"
+msgstr "Sifarişi yenilə"
+
+#: .\templates\shopapp\order_detail.html:26
+msgid "Delete order"
+msgstr "Sifarişi sil"
+
+#: .\templates\shopapp\order_detail.html:30
+msgid "Back to orders"
+msgstr "Sifarişə qayıt"
+
+#: .\templates\shopapp\order_form.html:4
+msgid "Create order"
+msgstr "Sifariş yarat"
+
+#: .\templates\shopapp\order_form.html:9 .\templates\shopapp\order_list.html:34
+msgid "Create a new order"
+msgstr "Yeni sifariş yarat"
+
+#: .\templates\shopapp\order_form.html:23
+msgid "Back to orders list"
+msgstr "Sifarişlər siyahısına qayıt"
+
+#: .\templates\shopapp\order_list.html:4
+msgid "Orders list"
+msgstr "Sifarişlər siyahısı"
+
+#: .\templates\shopapp\order_list.html:8
+msgid "Orders:"
+msgstr "Sifarişlər:"
+
+#: .\templates\shopapp\order_list.html:10
+msgid "No orders"
+msgstr "Sifariş yoxdur"
+
+#: .\templates\shopapp\order_list.html:15
+msgid "Details"
+msgstr "Detallar"
+
+#: .\templates\shopapp\order_update_form.html:9
+msgid "Update an order details"
+msgstr "Sifarişin detallarını dəyiş"
+
+#: .\templates\shopapp\shop-index.html:4
+msgid "Shop"
+msgstr "Mağaza"
+
+#: .\templates\shopapp\shop-index.html:9
+msgid "First filter:"
+msgstr "İlk filter:"
+
+#: .\templates\shopapp\shop-index.html:11
+msgid "Second filter:"
+msgstr "İkinci filter:"
+
+#: .\templates\shopapp\shop-index.html:18
+msgid "Third filter:"
+msgstr "Üçüncü filter:"
+
+#: .\templates\shopapp\shop-index.html:20
+msgid "Random product:"
+msgstr "Təsadüfi məhsul:"

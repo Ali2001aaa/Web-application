@@ -1,22 +1,23 @@
 {% extends 'shopapp/base.html' %}
+{% load i18n %}
 
 {% block title %}
-    Cars list
+    {% trans 'Cars list' %}
 {% endblock %}
 
 {% block body %}
     <h1>
-        Cars
+        {% trans 'Cars' %}
     </h1>
     {% if not cars %}
-    <h2>No cars</h2>
+    <h2>{% trans 'No cars' %}</h2>
     {% else %}
         <div>
             {% for car in cars %}
             <div>
-                <p><a href="{% url 'shopapp:car_details' pk=car.pk %}">Name: {{ car.name }}</a> </p>
-                <p>Price: {{ car.price }}</p>
-                <p>Discount: {% firstof car.discount 'No discount' %}</p>
+                <p><a href="{% url 'shopapp:car_details' pk=car.pk %}">{% trans 'Name:' %} {{ car.name }}</a> </p>
+                <p>{% trans 'Price:' %} {{ car.price }}</p>
+                <p>{% trans 'Discount:' %} {% firstof car.discount 'No discount' %}</p>
                 {% if car.preview %}
                     <img src="{{ car.preview.url }}" alt="{{ car.preview.name }}">
                 {% endif %}
