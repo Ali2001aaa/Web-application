@@ -1,0 +1,125 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-13 10:22+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: .\models.py:14
+msgid "user"
+msgstr "пользователь"
+
+#: .\models.py:15
+msgid "bio"
+msgstr "био"
+
+#: .\models.py:16
+msgid "agreement_accepted"
+msgstr "соглашение_подписано"
+
+#: .\models.py:17
+msgid "avatar"
+msgstr "аватар"
+
+#: .\templates\myauth\about-me.html:4
+msgid "About me"
+msgstr "Обо мне"
+
+#: .\templates\myauth\about-me.html:8 .\templates\myauth\user-info.html:8
+msgid "User info"
+msgstr "Инфо пользователя"
+
+#: .\templates\myauth\about-me.html:10 .\templates\myauth\user-info.html:10
+msgid "Detail"
+msgstr "Детали"
+
+#: .\templates\myauth\about-me.html:11 .\templates\myauth\user-info.html:11
+msgid "Photo:"
+msgstr "Фото:"
+
+#: .\templates\myauth\about-me.html:15 .\templates\myauth\user-info.html:15
+msgid "No photo uploaded yet"
+msgstr "Нет загруженных фото"
+
+#: .\templates\myauth\about-me.html:17 .\templates\myauth\user-info.html:17
+msgid "Username:"
+msgstr "Username:"
+
+#: .\templates\myauth\about-me.html:18 .\templates\myauth\user-info.html:18
+msgid "First name:"
+msgstr "Имя:"
+
+#: .\templates\myauth\about-me.html:19 .\templates\myauth\user-info.html:19
+msgid "Last name:"
+msgstr "Фамилия:"
+
+#: .\templates\myauth\about-me.html:20 .\templates\myauth\user-info.html:20
+msgid "E-mail:"
+msgstr "E-mail:"
+
+#: .\templates\myauth\about-me.html:21 .\templates\myauth\user-info.html:21
+msgid "Bio:"
+msgstr "Био:"
+
+#: .\templates\myauth\about-me.html:23
+msgid "Update info"
+msgstr "Изменить инфо"
+
+#: .\templates\myauth\about-me.html:26 .\templates\myauth\user-info.html:23
+msgid "User is anonymous"
+msgstr "Анонимный пользователя"
+
+#: .\templates\myauth\login.html:4 .\templates\myauth\login.html:12
+msgid "Login"
+msgstr "Войти"
+
+#: .\templates\myauth\profile_update_form.html:4
+#: .\templates\myauth\user-info.html:28
+msgid "Update user"
+msgstr "Изменить пользователь"
+
+#: .\templates\myauth\profile_update_form.html:9
+msgid "Update a user details"
+msgstr "Изменить детали пользователя"
+
+#: .\templates\myauth\profile_update_form.html:16
+msgid "Update"
+msgstr "Изменить"
+
+#: .\templates\myauth\register.html:4 .\templates\myauth\register.html:8
+msgid "Registration"
+msgstr "Регистрация"
+
+#: .\templates\myauth\user-info.html:4
+msgid "User"
+msgstr "Пользователь"
+
+#: .\templates\myauth\user-info.html:32
+msgid "Back to user list"
+msgstr "Вернуться к списку пользователей"
+
+#: .\templates\myauth\user_list.html:4
+msgid "Users list"
+msgstr "Список пользователей"
+
+#: .\templates\myauth\user_list.html:9
+msgid "Users"
+msgstr "Пользователи"
+
+#: .\templates\myauth\user_list.html:12
+msgid "No users"
+msgstr "Нет пользователей"

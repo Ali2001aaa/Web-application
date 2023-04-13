@@ -1,7 +1,7 @@
 {% extends 'myauth/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Login
+    {% trans 'Login' %}
 {% endblock %}
 
 {% block body %}
@@ -9,6 +9,6 @@
     {% csrf_token %}
 
     {{ form.as_p }}
-    <button type="submit">Login</button>
+    <button type="submit">{% trans 'Login' %}</button>
   </form>
 {% endblock %}

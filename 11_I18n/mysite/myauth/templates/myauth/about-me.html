@@ -1,28 +1,28 @@
 {% extends 'myauth/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    About me
+    {% trans 'About me' %}
 {% endblock %}
 
 {% block body %}
-    <h1>User info</h1>
+    <h1>{% trans 'User info' %}</h1>
     {% if user.is_authenticated %}
-        <h2>Detail</h2>
-        <h3>Photo:</h3>
+        <h2>{% trans 'Detail' %}</h2>
+        <h3>{% trans 'Photo:' %}</h3>
         {% if user.avatar %}
             <img src="{{ user.avatar.url }}" alt="{{ user.avatar.name }}">
         {% else %}
-            <p>No photo uploaded yet</p>
+            <p>{% trans 'No photo uploaded yet' %}</p>
         {% endif %}
-        <p>Username: {{ user.username }}</p>
-        <p>First name: {{ user.first_name }}</p>
-        <p>Last name: {{ user.last_name }}</p>
-        <p>E-mail: {{ user.email }}</p>
-        <p>Bio: {{ user.profile.bio }}</p>
+        <p>{% trans 'Username:' %} {{ user.username }}</p>
+        <p>{% trans 'First name:' %} {{ user.first_name }}</p>
+        <p>{% trans 'Last name:' %} {{ user.last_name }}</p>
+        <p>{% trans 'E-mail:' %} {{ user.email }}</p>
+        <p>{% trans 'Bio:' %} {{ user.profile.bio }}</p>
         <div>
-            <a href="{% url 'myauth:profile_info_update' pk=user.profile.pk %}">Update info</a>
+            <a href="{% url 'myauth:profile_info_update' pk=user.profile.pk %}">{% trans 'Update info' %}</a>
         </div>
     {% else %}
-        <h2>User is anonymous</h2>
+        <h2>{% trans 'User is anonymous' %}</h2>
     {% endif %}
 {% endblock %}

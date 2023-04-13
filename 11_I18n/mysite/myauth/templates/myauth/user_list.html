@@ -1,15 +1,15 @@
 {% extends 'myauth/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Users list
+    {% trans 'Users list' %}
 {% endblock %}
 
 {% block body %}
     <h1>
-        Users
+        {% trans 'Users' %}
     </h1>
     {% if not users %}
-        <h2>No users</h2>
+        <h2>{% trans 'No users' %}</h2>
     {% else %}
         <div>
             {% for i_user in users %}

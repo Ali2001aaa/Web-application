@@ -1,0 +1,123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-13 10:22+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\models.py:14
+msgid "user"
+msgstr "istifadəçi"
+
+#: .\models.py:15
+msgid "bio"
+msgstr "bio"
+
+#: .\models.py:16
+msgid "agreement_accepted"
+msgstr "razılaşma_qəbul_edildi"
+
+#: .\models.py:17
+msgid "avatar"
+msgstr "avatar"
+
+#: .\templates\myauth\about-me.html:4
+msgid "About me"
+msgstr "Mənim haqqımda"
+
+#: .\templates\myauth\about-me.html:8 .\templates\myauth\user-info.html:8
+msgid "User info"
+msgstr "İstifadəçi məlumatı"
+
+#: .\templates\myauth\about-me.html:10 .\templates\myauth\user-info.html:10
+msgid "Detail"
+msgstr "Detallar"
+
+#: .\templates\myauth\about-me.html:11 .\templates\myauth\user-info.html:11
+msgid "Photo:"
+msgstr "Şəkil:"
+
+#: .\templates\myauth\about-me.html:15 .\templates\myauth\user-info.html:15
+msgid "No photo uploaded yet"
+msgstr "Şəkil əlavə edilməyib"
+
+#: .\templates\myauth\about-me.html:17 .\templates\myauth\user-info.html:17
+msgid "Username:"
+msgstr "Username:"
+
+#: .\templates\myauth\about-me.html:18 .\templates\myauth\user-info.html:18
+msgid "First name:"
+msgstr "Ad"
+
+#: .\templates\myauth\about-me.html:19 .\templates\myauth\user-info.html:19
+msgid "Last name:"
+msgstr "Soyad"
+
+#: .\templates\myauth\about-me.html:20 .\templates\myauth\user-info.html:20
+msgid "E-mail:"
+msgstr "E-mail:"
+
+#: .\templates\myauth\about-me.html:21 .\templates\myauth\user-info.html:21
+msgid "Bio:"
+msgstr "Bio:"
+
+#: .\templates\myauth\about-me.html:23
+msgid "Update info"
+msgstr "Məlumatı yenilə"
+
+#: .\templates\myauth\about-me.html:26 .\templates\myauth\user-info.html:23
+msgid "User is anonymous"
+msgstr "Anonim istifadəçi"
+
+#: .\templates\myauth\login.html:4 .\templates\myauth\login.html:12
+msgid "Login"
+msgstr "Daxil ol"
+
+#: .\templates\myauth\profile_update_form.html:4
+#: .\templates\myauth\user-info.html:28
+msgid "Update user"
+msgstr "İstifadəçini yenilə"
+
+#: .\templates\myauth\profile_update_form.html:9
+msgid "Update a user details"
+msgstr "İstifadəçinin detallarını yenilə"
+
+#: .\templates\myauth\profile_update_form.html:16
+msgid "Update"
+msgstr "Yenilə"
+
+#: .\templates\myauth\register.html:4 .\templates\myauth\register.html:8
+msgid "Registration"
+msgstr "Qeydiyyat"
+
+#: .\templates\myauth\user-info.html:4
+msgid "User"
+msgstr "İstifadəçi"
+
+#: .\templates\myauth\user-info.html:32
+msgid "Back to user list"
+msgstr "İstifadəçilərin siyahısına geri qayıt"
+
+#: .\templates\myauth\user_list.html:4
+msgid "Users list"
+msgstr "İstifadəçilərin siyahısı"
+
+#: .\templates\myauth\user_list.html:9
+msgid "Users"
+msgstr "İstifadəçilər"
+
+#: .\templates\myauth\user_list.html:12
+msgid "No users"
+msgstr "İstifadəçi yoxdur"

@@ -1,19 +1,19 @@
 {% extends 'myauth/base.html' %}
-
+{% load i18n %}
 {% block title %}
-    Update user
+    {% trans 'Update user' %}
 {% endblock %}
 
 
 {% block body %}
-  <h1>Update a user details</h1>
+  <h1>{% trans 'Update a user details' %}</h1>
   <div>
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
 
       {{ form.as_p }}
       <button type="submit">
-        Update
+        {% trans 'Update' %}
       </button>
     </form>
   </div>

@@ -1,5 +1,6 @@
 from django.urls import path, include
 from django.conf.urls import i18n
+from django.conf.urls.i18n import i18n_patterns
 from .views import (
     ShopIndexView,
     GroupsListView,

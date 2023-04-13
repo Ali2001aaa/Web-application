@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-12 12:54+0400\n"
+"POT-Creation-Date: 2023-04-13 09:58+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,243 +16,314 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n"
-"%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: .\apps.py:8
+msgid "shop"
+msgstr "mağaza"
+
+#: .\models.py:16 .\models.py:53
+msgid "cars"
+msgstr "avtomobillər"
+
+#: .\models.py:17 .\models.py:40
+msgid "car"
+msgstr "avtomobil"
+
+#: .\models.py:19
+msgid "name"
+msgstr "ad"
+
+#: .\models.py:20 .\models.py:42
+msgid "description"
+msgstr "təsvir"
+
+#: .\models.py:21
+msgid "price"
+msgstr "qiymət"
+
+#: .\models.py:22
+msgid "discount"
+msgstr "endirim"
+
+#: .\models.py:23 .\models.py:51
+msgid "created_at"
+msgstr "yaradılıb_vaxt"
+
+#: .\models.py:24
+msgid "archived"
+msgstr "arxivləşdirilib"
+
+#: .\models.py:25
+msgid "created_by"
+msgstr "yaradılıb_kim"
+
+#: .\models.py:26
+msgid "preview"
+msgstr "önizləmə"
+
+#: .\models.py:41
+msgid "image"
+msgstr "şəkil"
+
+#: .\models.py:47
+msgid "orders"
+msgstr "sifarişlər"
+
+#: .\models.py:48
+msgid "order"
+msgstr "sifariş"
+
+#: .\models.py:49
+msgid "purchase_city"
+msgstr "sifariş_şəhəri"
+
+#: .\models.py:50
+msgid "promo_code"
+msgstr "promokod"
+
+#: .\models.py:52
+msgid "user"
+msgstr "istifadəçi"
+
+#: .\models.py:54
+msgid "receipts"
+msgstr "qəbzlər"
 
 #: .\templates\shopapp\base.html:13
 msgid "Translated one"
-msgstr "Переведённый вариант"
+msgstr "Tərcümə edilmiş"
 
 #: .\templates\shopapp\base.html:24
 msgid "Welcome to our page"
-msgstr "Добро пожаловать на нашу страницу"
+msgstr "Bizim səhifəyə xoş gəlmişsiniz"
 
 #: .\templates\shopapp\cars-details.html:4
 #: .\templates\shopapp\cars-details.html:9
 msgid "Car"
-msgstr "Автомобиль"
+msgstr "Avtomobil"
 
 #: .\templates\shopapp\cars-details.html:12
 msgid "Description:"
-msgstr "Описание"
+msgstr "Təsvir:"
 
 #: .\templates\shopapp\cars-details.html:13
 #: .\templates\shopapp\cars_list.html:19
 msgid "Price:"
-msgstr "Цена:"
+msgstr "Qiymət:"
 
 #: .\templates\shopapp\cars-details.html:14
 #: .\templates\shopapp\cars_list.html:20
 msgid "Discount:"
-msgstr "Скидка:"
+msgstr "Endirim:"
 
 #: .\templates\shopapp\cars-details.html:15
 msgid "Archived:"
-msgstr "Архивирован:"
+msgstr "Arxivləşdirilib:"
 
 #: .\templates\shopapp\cars-details.html:21
 msgid "Images"
-msgstr "Фото"
+msgstr "Şəkillər"
 
 #: .\templates\shopapp\cars-details.html:29
 msgid "No images uploaded yet"
-msgstr "Нет фото"
+msgstr "Şəkil əlavə edilməyib"
 
 #: .\templates\shopapp\cars-details.html:35
 #: .\templates\shopapp\cars_update_form.html:4
 msgid "Update car"
-msgstr "Изменить автомобиль"
+msgstr "Avtomobili yenilə"
 
 #: .\templates\shopapp\cars-details.html:38
 msgid "Archive car"
-msgstr "Архивировать автомобиль"
+msgstr "Avtomobili arxivləşdir"
 
 #: .\templates\shopapp\cars-details.html:42
 #: .\templates\shopapp\cars_form.html:23
 msgid "Back to cars list"
-msgstr "Вернуться к списку автомобилей"
+msgstr "Avtomobil siyahısına geri qayıt"
 
 #: .\templates\shopapp\cars_confirm_delete.html:4
 msgid "Confirm archive"
-msgstr "Подтвердить архивирование"
+msgstr "Arxivləşdirməni təsdiqlə"
 
 #: .\templates\shopapp\cars_confirm_delete.html:9
 msgid "Are you sure you want to archive"
-msgstr "Вы уверены, что хотите архивировать"
+msgstr "Arxivləşdirmədən əminsiniz"
 
 #: .\templates\shopapp\cars_confirm_delete.html:13
 #: .\templates\shopapp\cars_update_form.html:23
 msgid "Back to car"
-msgstr "Вернуться к автомобилю"
+msgstr "Avtomobilə geri qayıt"
 
 #: .\templates\shopapp\cars_confirm_delete.html:22
 msgid "Archive"
-msgstr "Архивировать"
+msgstr "Arxivləşdir"
 
 #: .\templates\shopapp\cars_form.html:4
 msgid "Create car"
-msgstr "Создать автомобиль"
+msgstr "Avtomobil əlavə et"
 
 #: .\templates\shopapp\cars_form.html:9
 msgid "Create a new car"
-msgstr "Создать новый автомобиль"
+msgstr "Yeni avtomobil əlavə et"
 
 #: .\templates\shopapp\cars_form.html:16
 #: .\templates\shopapp\groups_list.html:14
 #: .\templates\shopapp\order_form.html:16
 msgid "Create"
-msgstr "Создать"
+msgstr "Əlavə et"
 
 #: .\templates\shopapp\cars_list.html:5
 msgid "Cars list"
-msgstr "Список автомобилей"
+msgstr "Avtomobillərin siyahısı"
 
 #: .\templates\shopapp\cars_list.html:10
 msgid "Cars"
-msgstr "Автомобили"
+msgstr "Avtomobillər"
 
 #: .\templates\shopapp\cars_list.html:13
 msgid "No cars"
-msgstr "Нет автомобилей"
+msgstr "Avtomobil yoxdur"
 
 #: .\templates\shopapp\cars_list.html:18
 msgid "Name:"
-msgstr "Название:"
+msgstr "Ad:"
 
 #: .\templates\shopapp\cars_update_form.html:9
 msgid "Update a car details"
-msgstr "Изменить детали автомобиля"
+msgstr "Avtomobilin detallarını yenilə"
 
 #: .\templates\shopapp\cars_update_form.html:16
 #: .\templates\shopapp\order_update_form.html:16
 msgid "Update"
-msgstr "Изменить"
+msgstr "Yenilə"
 
 #: .\templates\shopapp\groups_list.html:4
 msgid "Groups list"
-msgstr "Список групп"
+msgstr "Qrupların siyahısı"
 
 #: .\templates\shopapp\groups_list.html:8
 msgid "Groups:"
-msgstr "Группы:"
+msgstr "Qruplar:"
 
 #: .\templates\shopapp\groups_list.html:20
 msgid "No groups"
-msgstr "Нет групп"
+msgstr "Qrup yoxdur"
 
 #: .\templates\shopapp\order_confirm_delete.html:4
 msgid "Confirm delete"
-msgstr "Подтвердить удаление"
+msgstr "Silməyi təsdiqlə"
 
 #: .\templates\shopapp\order_confirm_delete.html:9
 msgid "Are you sure you want to delete"
-msgstr "Вы точно хотите удалить"
+msgstr "Silməyə əminsiniz"
 
 #: .\templates\shopapp\order_confirm_delete.html:13
 #: .\templates\shopapp\order_update_form.html:23
 msgid "Back to order"
-msgstr "Вернуться к заказу"
+msgstr "Sifarişə qayıt"
 
 #: .\templates\shopapp\order_confirm_delete.html:22
 msgid "Delete"
-msgstr "Удалить"
+msgstr "Sil"
 
 #: .\templates\shopapp\order_detail.html:4
 #: .\templates\shopapp\order_detail.html:8
 msgid "Order"
-msgstr "Заказ"
+msgstr "Sifariş"
 
 #: .\templates\shopapp\order_detail.html:4
 msgid "details"
-msgstr "детали"
+msgstr "detallar"
 
 #: .\templates\shopapp\order_detail.html:10
 #: .\templates\shopapp\order_list.html:16
 msgid "Order by"
-msgstr "Заказан"
+msgstr "Sifariş olunub"
 
 #: .\templates\shopapp\order_detail.html:11
 #: .\templates\shopapp\order_list.html:17
 msgid "Promocode:"
-msgstr "Промокод:"
+msgstr "Promokod:"
 
 #: .\templates\shopapp\order_detail.html:12
 #: .\templates\shopapp\order_list.html:18
 msgid "Purchase city:"
-msgstr "Город покупки:"
+msgstr "Sifariş şəhəri:"
 
 #: .\templates\shopapp\order_detail.html:14
 #: .\templates\shopapp\order_list.html:20
 msgid "Cars in order"
-msgstr "Автомобили в заказе"
+msgstr "Sifarişdəki avtomobillər"
 
 #: .\templates\shopapp\order_detail.html:18
 #: .\templates\shopapp\order_list.html:24
 msgid "for"
-msgstr "для"
+msgstr "üçün"
 
 #: .\templates\shopapp\order_detail.html:23
 #: .\templates\shopapp\order_update_form.html:4
 msgid "Update order"
-msgstr "Изменить заказ"
+msgstr "Sifarişi yenilə"
 
 #: .\templates\shopapp\order_detail.html:26
 msgid "Delete order"
-msgstr "Удалить заказ"
+msgstr "Sifarişi sil"
 
 #: .\templates\shopapp\order_detail.html:30
 msgid "Back to orders"
-msgstr "Вернуться к заказам"
+msgstr "Sifarişə qayıt"
 
 #: .\templates\shopapp\order_form.html:4
 msgid "Create order"
-msgstr "Создать заказ"
+msgstr "Sifariş əlavə et"
 
 #: .\templates\shopapp\order_form.html:9 .\templates\shopapp\order_list.html:34
 msgid "Create a new order"
-msgstr "Создать новый заказ"
+msgstr "Yeni sifariş əlavə et"
 
 #: .\templates\shopapp\order_form.html:23
 msgid "Back to orders list"
-msgstr "Вернуться к списку заказов"
+msgstr "Sifarişə geri qayıt"
 
 #: .\templates\shopapp\order_list.html:4
 msgid "Orders list"
-msgstr "Список заказов"
+msgstr "Sifarişlərin siyahısı"
 
 #: .\templates\shopapp\order_list.html:8
 msgid "Orders:"
-msgstr "Заказы:"
+msgstr "Sifarişlər:"
 
 #: .\templates\shopapp\order_list.html:10
 msgid "No orders"
-msgstr "Нет заказов"
+msgstr "Sifariş yoxdur"
 
 #: .\templates\shopapp\order_list.html:15
 msgid "Details"
-msgstr "Детали"
+msgstr "Detallar"
 
 #: .\templates\shopapp\order_update_form.html:9
 msgid "Update an order details"
-msgstr "Изменить детали заказа"
+msgstr "Sifarişin detallarını yenilə"
 
 #: .\templates\shopapp\shop-index.html:4
 msgid "Shop"
-msgstr "Магазин"
+msgstr "Mağaza"
 
 #: .\templates\shopapp\shop-index.html:9
 msgid "First filter:"
-msgstr "Первый фильтр:"
+msgstr "İlk filter:"
 
 #: .\templates\shopapp\shop-index.html:11
 msgid "Second filter:"
-msgstr "Второй фильтр:"
+msgstr "İkinci filter:"
 
 #: .\templates\shopapp\shop-index.html:18
 msgid "Third filter:"
-msgstr "Третий фильтр:"
+msgstr "Üçüncü filter:"
 
 #: .\templates\shopapp\shop-index.html:20
 msgid "Random product:"
-msgstr "Случайный продукт"
+msgstr "Təsadüfü məhsul:"
