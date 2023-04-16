@@ -1,0 +1,15 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+    {% trans 'Registration' %}
+{% endblock %}
+
+{% block body %}
+    <h1>{% trans 'Registration' %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Register">
+    </form>
+
+{% endblock %}

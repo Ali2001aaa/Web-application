@@ -1,0 +1,26 @@
+{% extends 'myauth/base.html' %}
+{% load i18n %}
+{% block title %}
+    {% trans 'Update user' %}
+{% endblock %}
+
+
+{% block body %}
+  <h1>{% trans 'Update a user details' %}</h1>
+  <div>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {{ form.as_p }}
+      <button type="submit">
+        {% trans 'Update' %}
+      </button>
+    </form>
+  </div>
+
+  <div>
+    <a href="{% url 'myauth:user-info' pk=object.pk %}">
+      Back to user #{{ object.pk }}
+    </a>
+  </div>
+{% endblock %}

@@ -1,0 +1,327 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-13 09:58+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\apps.py:8
+msgid "shop"
+msgstr "магазин"
+
+#: .\models.py:16 .\models.py:53
+msgid "cars"
+msgstr "автомобили"
+
+#: .\models.py:17 .\models.py:40
+msgid "car"
+msgstr "автомобиль"
+
+#: .\models.py:19
+msgid "name"
+msgstr "название"
+
+#: .\models.py:20 .\models.py:42
+msgid "description"
+msgstr "описание"
+
+#: .\models.py:21
+msgid "price"
+msgstr "цена"
+
+#: .\models.py:22
+msgid "discount"
+msgstr "скидка"
+
+#: .\models.py:23 .\models.py:51
+msgid "created_at"
+msgstr "создан_в"
+
+#: .\models.py:24
+msgid "archived"
+msgstr "архивирован"
+
+#: .\models.py:25
+msgid "created_by"
+msgstr "создан"
+
+#: .\models.py:26
+msgid "preview"
+msgstr "обзор"
+
+#: .\models.py:41
+msgid "image"
+msgstr "фото"
+
+#: .\models.py:47
+msgid "orders"
+msgstr "заказы"
+
+#: .\models.py:48
+msgid "order"
+msgstr "заказ"
+
+#: .\models.py:49
+msgid "purchase_city"
+msgstr "город_заказа"
+
+#: .\models.py:50
+msgid "promo_code"
+msgstr "промокод"
+
+#: .\models.py:52
+msgid "user"
+msgstr "пользователь"
+
+#: .\models.py:54
+msgid "receipts"
+msgstr "квитанции"
+
+#: .\templates\shopapp\base.html:13
+msgid "Translated one"
+msgstr "Переведенный"
+
+#: .\templates\shopapp\base.html:24
+msgid "Welcome to our page"
+msgstr "Добро пожаловать в нашу страницу"
+
+#: .\templates\shopapp\cars-details.html:4
+#: .\templates\shopapp\cars-details.html:9
+msgid "Car"
+msgstr "Автомобиль"
+
+#: .\templates\shopapp\cars-details.html:12
+msgid "Description:"
+msgstr "Описание"
+
+#: .\templates\shopapp\cars-details.html:13
+#: .\templates\shopapp\cars_list.html:19
+msgid "Price:"
+msgstr "Цена"
+
+#: .\templates\shopapp\cars-details.html:14
+#: .\templates\shopapp\cars_list.html:20
+msgid "Discount:"
+msgstr "Скидка"
+
+#: .\templates\shopapp\cars-details.html:15
+msgid "Archived:"
+msgstr "Архивирован:"
+
+#: .\templates\shopapp\cars-details.html:21
+msgid "Images"
+msgstr "Фото"
+
+#: .\templates\shopapp\cars-details.html:29
+msgid "No images uploaded yet"
+msgstr "Нет добавленных фото"
+
+#: .\templates\shopapp\cars-details.html:35
+#: .\templates\shopapp\cars_update_form.html:4
+msgid "Update car"
+msgstr "Изменить автомобиль"
+
+#: .\templates\shopapp\cars-details.html:38
+msgid "Archive car"
+msgstr "Архивировать автомобиль"
+
+#: .\templates\shopapp\cars-details.html:42
+#: .\templates\shopapp\cars_form.html:23
+msgid "Back to cars list"
+msgstr "Вернуться в список автомобилей"
+
+#: .\templates\shopapp\cars_confirm_delete.html:4
+msgid "Confirm archive"
+msgstr "Подтвердить архивирование"
+
+#: .\templates\shopapp\cars_confirm_delete.html:9
+msgid "Are you sure you want to archive"
+msgstr "Вы уверены, что хотите архивировать"
+
+#: .\templates\shopapp\cars_confirm_delete.html:13
+#: .\templates\shopapp\cars_update_form.html:23
+msgid "Back to car"
+msgstr "Вернуться к автомобилю"
+
+#: .\templates\shopapp\cars_confirm_delete.html:22
+msgid "Archive"
+msgstr "Архивировать"
+
+#: .\templates\shopapp\cars_form.html:4
+msgid "Create car"
+msgstr "Создать автомобиль"
+
+#: .\templates\shopapp\cars_form.html:9
+msgid "Create a new car"
+msgstr "Создать новый автомобиль"
+
+#: .\templates\shopapp\cars_form.html:16
+#: .\templates\shopapp\groups_list.html:14
+#: .\templates\shopapp\order_form.html:16
+msgid "Create"
+msgstr "Создать"
+
+#: .\templates\shopapp\cars_list.html:5
+msgid "Cars list"
+msgstr "Список автомобилей"
+
+#: .\templates\shopapp\cars_list.html:10
+msgid "Cars"
+msgstr "Автомобиль"
+
+#: .\templates\shopapp\cars_list.html:13
+msgid "No cars"
+msgstr "Нет автомобилей"
+
+#: .\templates\shopapp\cars_list.html:18
+msgid "Name:"
+msgstr "Название:"
+
+#: .\templates\shopapp\cars_update_form.html:9
+msgid "Update a car details"
+msgstr "Изменить детали автомобиля"
+
+#: .\templates\shopapp\cars_update_form.html:16
+#: .\templates\shopapp\order_update_form.html:16
+msgid "Update"
+msgstr "Изменить"
+
+#: .\templates\shopapp\groups_list.html:4
+msgid "Groups list"
+msgstr "Список групп"
+
+#: .\templates\shopapp\groups_list.html:8
+msgid "Groups:"
+msgstr "Группы:"
+
+#: .\templates\shopapp\groups_list.html:20
+msgid "No groups"
+msgstr "Нет групп"
+
+#: .\templates\shopapp\order_confirm_delete.html:4
+msgid "Confirm delete"
+msgstr "Подтвердить удаление"
+
+#: .\templates\shopapp\order_confirm_delete.html:9
+msgid "Are you sure you want to delete"
+msgstr "Вы уверены, что хотите удалить"
+
+#: .\templates\shopapp\order_confirm_delete.html:13
+#: .\templates\shopapp\order_update_form.html:23
+msgid "Back to order"
+msgstr "Вернуться к заказу"
+
+#: .\templates\shopapp\order_confirm_delete.html:22
+msgid "Delete"
+msgstr "Удалить"
+
+#: .\templates\shopapp\order_detail.html:4
+#: .\templates\shopapp\order_detail.html:8
+msgid "Order"
+msgstr "Заказ"
+
+#: .\templates\shopapp\order_detail.html:4
+msgid "details"
+msgstr "детали"
+
+#: .\templates\shopapp\order_detail.html:10
+#: .\templates\shopapp\order_list.html:16
+msgid "Order by"
+msgstr "Заказан"
+
+#: .\templates\shopapp\order_detail.html:11
+#: .\templates\shopapp\order_list.html:17
+msgid "Promocode:"
+msgstr "Промокод:"
+
+#: .\templates\shopapp\order_detail.html:12
+#: .\templates\shopapp\order_list.html:18
+msgid "Purchase city:"
+msgstr "Город заказа:"
+
+#: .\templates\shopapp\order_detail.html:14
+#: .\templates\shopapp\order_list.html:20
+msgid "Cars in order"
+msgstr "Автомобили в заказе"
+
+#: .\templates\shopapp\order_detail.html:18
+#: .\templates\shopapp\order_list.html:24
+msgid "for"
+msgstr "для"
+
+#: .\templates\shopapp\order_detail.html:23
+#: .\templates\shopapp\order_update_form.html:4
+msgid "Update order"
+msgstr "Изменить заказ"
+
+#: .\templates\shopapp\order_detail.html:26
+msgid "Delete order"
+msgstr "Удалить заказ"
+
+#: .\templates\shopapp\order_detail.html:30
+msgid "Back to orders"
+msgstr "Вернуться к заказу"
+
+#: .\templates\shopapp\order_form.html:4
+msgid "Create order"
+msgstr "Создать заказ"
+
+#: .\templates\shopapp\order_form.html:9 .\templates\shopapp\order_list.html:34
+msgid "Create a new order"
+msgstr "Создать новый заказ"
+
+#: .\templates\shopapp\order_form.html:23
+msgid "Back to orders list"
+msgstr "Вернуться к списку заказов"
+
+#: .\templates\shopapp\order_list.html:4
+msgid "Orders list"
+msgstr "Список заказов"
+
+#: .\templates\shopapp\order_list.html:8
+msgid "Orders:"
+msgstr "Заказы:"
+
+#: .\templates\shopapp\order_list.html:10
+msgid "No orders"
+msgstr "Нет заказов"
+
+#: .\templates\shopapp\order_list.html:15
+msgid "Details"
+msgstr "Детали"
+
+#: .\templates\shopapp\order_update_form.html:9
+msgid "Update an order details"
+msgstr "Изменить детали заказа"
+
+#: .\templates\shopapp\shop-index.html:4
+msgid "Shop"
+msgstr "Магазин"
+
+#: .\templates\shopapp\shop-index.html:9
+msgid "First filter:"
+msgstr "Первый фильтр"
+
+#: .\templates\shopapp\shop-index.html:11
+msgid "Second filter:"
+msgstr "Второй фильтр"
+
+#: .\templates\shopapp\shop-index.html:18
+msgid "Third filter:"
+msgstr "Третий фильтр"
+
+#: .\templates\shopapp\shop-index.html:20
+msgid "Random product:"
+msgstr "Случайный продукт"

@@ -1,0 +1,40 @@
+{% extends 'shopapp/base.html' %}
+{% load i18n %}
+{% load cache %}
+{% cache 500 footer %}
+    {% block title %}
+        {% trans 'Orders list' %}
+    {% endblock %}
+
+    {% block body %}
+        <h1>{% trans 'Orders:' %}</h1>
+        {% if not object_list %}
+        <h2>{% trans 'No orders' %}</h2>
+        {% else %}
+            <div>
+                {% for order in object_list %}
+                    <div>
+                        <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">{% trans 'Details' %} #{{ order.pk }}</a></p>
+                        <p>{% trans 'Order by' %} {% firstof order.user.first_name order.user.username %}</p>
+                        <p>{% trans 'Promocode:' %} <code>{{ order.promo_code }}</code></p>
+                        <p>{% trans 'Purchase city:' %} {{ order.purchase_city }}</p>
+                        <div>
+                            {% trans 'Cars in order' %}
+                        </div>
+                        <ul>
+                            {% for car in order.cars.all %}
+                            <li>{{ car.name }} {% trans 'for' %} ${{ car.price }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div>
+            <a href="{% url 'shopapp:create_order' %}">
+                {% trans 'Create a new order' %}
+            </a>
+        </div>
+    {% endblock %}
+{% endcache %}

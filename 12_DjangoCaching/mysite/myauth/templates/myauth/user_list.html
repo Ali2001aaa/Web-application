@@ -1,0 +1,29 @@
+{% extends 'myauth/base.html' %}
+{% load i18n %}
+{% block title %}
+    {% trans 'Users list' %}
+{% endblock %}
+
+{% block body %}
+    <h1>
+        {% trans 'Users' %}
+    </h1>
+    {% if not users %}
+        <h2>{% trans 'No users' %}</h2>
+    {% else %}
+        <div>
+            {% for i_user in users %}
+            <div>
+                {% if i_user.avatar %}
+                    <p>
+                        <a href="{% url 'myauth:user-info' pk=i_user.pk %}">
+                            <img src="{{ i_user.avatar.url }}" alt="{{ i_user.avatar.name }}">
+                        </a>
+                    </p>
+                {% endif %}
+                <p><a href="{% url 'myauth:user-info' pk=i_user.pk %}">Username: {{ i_user.username }}</a></p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

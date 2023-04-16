@@ -1,0 +1,26 @@
+{% extends 'shopapp/base.html' %}
+{% load i18n %}
+{% block title %}
+    {% trans 'Create order' %}
+{% endblock %}
+
+
+{% block body %}
+  <h1>{% trans 'Create a new order' %}</h1>
+  <div>
+    <form method="post">
+      {% csrf_token %}
+
+      {{ form.as_p }}
+      <button type="submit">
+        {% trans 'Create' %}
+      </button>
+    </form>
+  </div>
+
+  <div>
+    <a href="{% url 'shopapp:orders_list' %}">
+      {% trans 'Back to orders list' %}
+    </a>
+  </div>
+{% endblock %}
