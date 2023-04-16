@@ -10,11 +10,6 @@
     </title>
 </head>
 <body>
-    {% language 'en' %}
-        <!-- Current language: {{ lang }} -->
-        <p>{% trans 'Welcome to our page' %}</p>
-    {% endlanguage %}
-
     <form action="{% url 'set_language' %}" method="post">
         {% csrf_token %}
         <input name="next" type="hidden" value="{{ redirect_to }}">

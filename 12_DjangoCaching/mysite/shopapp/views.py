@@ -13,11 +13,7 @@ from .forms import GroupForm, CarsForm
 
 class ShopIndexView(View):
     def get(self, request: HttpRequest) -> HttpResponse:
-        car_list = ['Cars', [
-            'Mercedes', ['C-class', 'E-class', 'S-class'],
-            'Mitsubishi', ['L-200', 'Lancer']
-        ]
-                    ]
+        car_list = cache.get_or_set('car_list', Cars.objects.filter(archived=False))
         context = {
             'cars': car_list,
         }
