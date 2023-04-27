@@ -16,7 +16,11 @@ class BookView(viewsets.ModelViewSet):
     pagination_class = StandardResultsSetPagination
     serializer_class = BookSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ['name', 'author_id', 'pages']
+    filterset_fields = {
+            'name': ['exact'],
+            'author_id': ['exact'],
+            'pages': ['gt', 'lt', 'exact']
+    }
 
 
 class AuthorView(viewsets.ModelViewSet):
