@@ -1,0 +1,17 @@
+{% extends 'requestdataapp/base.html' %}
+
+{% block title %}
+
+{% endblock %}
+
+{% block body %}
+  <h1>Hello {{ request.method }} request </h1>
+
+  <div>
+    <pre>
+      a = '{{ a }}'
+      b = '{{ b }}'
+      result = '{{ result }}'
+    </pre>
+  </div>
+{% endblock %}
