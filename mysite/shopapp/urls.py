@@ -1,11 +1,44 @@
+from django.contrib.auth.views import LoginView
 from django.urls import path, include
-from .views import shop_index, products_list, orders_list, create_product
+from .views import (
+    ShopIndexView,
+    ProductDetailsView,
+    OrdersListView,
+    ProductCreateView,
+    ProductsListView,
+    OrderDetailView,
+    ProductUpdateView,
+    ProductDeleteView,
+    get_cookie_view,
+    set_cookie_view,
+    set_session_view,
+    get_session_view,
+    ShopLogoutView,
+)
 
 app_name = 'shopapp'
 
 urlpatterns = [
-    path("", shop_index, name='index'),
-    path("products", products_list, name='products_list'),
-    path("products/create", create_product, name='product_create'),
-    path("orders", orders_list, name='orders_list'),
+    path("", ShopIndexView.as_view(), name='index'),
+    path("products", ProductsListView.as_view(), name='products_list'),
+    path("products/create", ProductCreateView.as_view(), name='product_create'),
+    path("products/<int:pk>/", ProductDetailsView.as_view(), name='product_details'),
+    path("products/<int:pk>/update", ProductUpdateView.as_view(), name='product_update'),
+    path("products/<int:pk>/archive", ProductDeleteView.as_view(), name='product_delete'),
+    path("orders", OrdersListView.as_view(), name='orders_list'),
+    path("orders/<int:pk>", OrderDetailView.as_view(), name='order_details'),
+    path(
+        "login/",
+        LoginView.as_view(
+            template_name='shopapp/login.html',
+            redirect_authenticated_user=True,
+        ),
+        name='login'
+    ),
+    path("logout/", ShopLogoutView.as_view(), name='logout'),
+    path("cookie/get", get_cookie_view, name='cookie-get'),
+    path("cookie/set", set_cookie_view, name='cookie-set'),
+    path("session/get", get_session_view, name='session-get'),
+    path("session/set", set_session_view, name='session-set'),
+
 ]
