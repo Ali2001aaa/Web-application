@@ -1,15 +1,17 @@
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LogoutView
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import View
-
+from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin, PermissionRequiredMixin
 from timeit import default_timer
 
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
 
-from .models import Product, Order
+from .models import Product, Order, Profile
 
 
 class ShopIndexView(View):
@@ -38,7 +40,9 @@ class ProductsListView(ListView):
     queryset = Product.objects.filter(archived=False)
 
 
-class ProductCreateView(CreateView):
+class ProductCreateView(UserPassesTestMixin, CreateView):
+    def test_func(self):
+        return self.request.user.is_superuser
     model = Product
     fields = 'name', 'price', 'description', 'discount'
     success_url = reverse_lazy('shopapp:products_list')
@@ -67,7 +71,7 @@ class ProductDeleteView(DeleteView):
         return HttpResponseRedirect(success_url)
 
 
-class OrdersListView(ListView):
+class OrdersListView(LoginRequiredMixin, ListView):
     queryset = (
         Order.objects
         .select_related('user')
@@ -75,7 +79,8 @@ class OrdersListView(ListView):
     )
 
 
-class OrderDetailView(DetailView):
+class OrderDetailView(PermissionRequiredMixin, DetailView):
+    permission_required = "shopapp.view_order"
     queryset = (
         Order.objects
         .select_related('user')
@@ -121,6 +126,32 @@ def set_session_view(request: HttpRequest) -> HttpResponse:
     return HttpResponse('Session set')
 
 
+@login_required
 def get_session_view(request: HttpRequest) -> HttpResponse:
     value = request.session.get('foobar', 'default')
     return HttpResponse(f'Session value: {value!r}')
+
+
+class AboutMeView(TemplateView):
+    template_name = "shopapp/about-me.html"
+
+
+class RegisterView(CreateView):
+    form_class = UserCreationForm
+    template_name = "shopapp/register.html"
+    success_url = reverse_lazy('shopapp:about-me')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        Profile.objects.create(user=self.object)
+        username = form.cleaned_data.get('username')
+        password = form.cleaned_data.get('password1')
+        user = authenticate(
+            self.request,
+            username=username,
+            password=password,
+        )
+        login(request=self.request, user=user)
+        return response
+
+
