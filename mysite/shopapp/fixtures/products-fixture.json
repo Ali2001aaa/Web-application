@@ -1,0 +1,50 @@
+[
+  {
+    "model": "shopapp.product",
+    "pk": 2,
+    "fields": {
+      "name": "Laptop",
+      "description": "",
+      "price": "1999.00",
+      "discount": 0,
+      "created_at": "2023-11-30T08:15:57.534Z",
+      "archived": false
+    }
+  },
+  {
+    "model": "shopapp.product",
+    "pk": 3,
+    "fields": {
+      "name": "Desktop",
+      "description": "",
+      "price": "2599.00",
+      "discount": 10,
+      "created_at": "2023-11-30T08:15:57.534Z",
+      "archived": false
+    }
+  },
+  {
+    "model": "shopapp.product",
+    "pk": 4,
+    "fields": {
+      "name": "Smartphone",
+      "description": "",
+      "price": "1225.00",
+      "discount": 25,
+      "created_at": "2023-11-30T08:15:57.534Z",
+      "archived": true
+    }
+  },
+  {
+    "model": "shopapp.product",
+    "pk": 5,
+    "fields": {
+      "name": "Tablet",
+      "description": "Great tablet",
+      "price": "199.00",
+      "discount": 0,
+      "created_at": "2024-04-14T07:02:46.965Z",
+      "archived": false
+    }
+  }
+]

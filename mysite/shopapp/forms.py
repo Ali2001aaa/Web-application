@@ -1,8 +1,8 @@
-from django.forms import ModelForm
-from .models import Product
+from django import forms
+from shopapp.models import Product
 
 
-class ProductForm(ModelForm):
+class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = 'name', 'price', 'description', 'discount'
+        fields = 'name', 'price', 'description', 'discount', 'preview'

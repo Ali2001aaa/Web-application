@@ -16,6 +16,8 @@ from .views import (
     ShopLogoutView,
     AboutMeView,
     RegisterView,
+    FooBarView,
+    ProductsDataExportView,
 )
 
 app_name = 'shopapp'
@@ -24,6 +26,7 @@ urlpatterns = [
     path("", ShopIndexView.as_view(), name='index'),
     path("products", ProductsListView.as_view(), name='products_list'),
     path("products/create", ProductCreateView.as_view(), name='product_create'),
+    path("products/export", ProductsDataExportView.as_view(), name='products-export'),
     path("products/<int:pk>/", ProductDetailsView.as_view(), name='product_details'),
     path("products/<int:pk>/update", ProductUpdateView.as_view(), name='product_update'),
     path("products/<int:pk>/archive", ProductDeleteView.as_view(), name='product_delete'),
@@ -45,5 +48,6 @@ urlpatterns = [
     path("session/set", set_session_view, name='session-set'),
     path("about-me", AboutMeView.as_view(), name='about-me'),
     path("register", RegisterView.as_view(), name='register'),
+    path("foo-bar", FooBarView.as_view(), name='foo-bar'),
 
 ]

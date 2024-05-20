@@ -11,6 +11,22 @@
         <div>Price: {{ product.price }}</div>
         <div>Discount: {{ product.discount }}</div>
         <div>Archived: {{ product.archived }}</div>
+
+        {% if product.preview %}
+            <img src="{{ product.preview.url }}" alt="{{ prdocut.preview.name }}">
+        {% endif %}
+
+        <h3>Images:</h3>
+        <div>
+            {% for image in product.images.all %}
+                <div>
+                    <img src="{{ image.image.url }}" alt="{{ image.image.name }}">
+                    <div>{{ image.description }}</div>
+                </div>
+            {% empty %}
+                <div> No images uploaded yet</div>
+            {% endfor %}
+        </div>
     </div>
     <div>
         <a href="{% url 'shopapp:product_delete' pk=product.pk%}">Archive product</a>

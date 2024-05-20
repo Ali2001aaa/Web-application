@@ -1,17 +1,16 @@
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LogoutView
-from django.http import HttpResponse, HttpRequest, HttpResponseRedirect
+from django.http import HttpResponse, HttpRequest, HttpResponseRedirect, JsonResponse
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import View
 from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin, PermissionRequiredMixin
 from timeit import default_timer
-
 from django.views.generic import CreateView, ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
-
-from .models import Product, Order, Profile
+from .models import Product, Order, Profile, ProductImage
+from .forms import ProductForm
 
 
 class ShopIndexView(View):
@@ -30,7 +29,7 @@ class ShopIndexView(View):
 
 class ProductDetailsView(DetailView):
     template_name = "shopapp/products-details.html"
-    model = Product
+    queryset = Product.objects.prefetch_related("images")
     context_object_name = 'product'
 
 
@@ -40,17 +39,15 @@ class ProductsListView(ListView):
     queryset = Product.objects.filter(archived=False)
 
 
-class ProductCreateView(UserPassesTestMixin, CreateView):
-    def test_func(self):
-        return self.request.user.is_superuser
+class ProductCreateView(CreateView):
     model = Product
-    fields = 'name', 'price', 'description', 'discount'
+    fields = 'name', 'price', 'description', 'discount', 'preview'
     success_url = reverse_lazy('shopapp:products_list')
 
 
 class ProductUpdateView(UpdateView):
     model = Product
-    fields = 'name', 'price', 'description', 'discount'
+    fields = 'name', 'price', 'description', 'discount', 'preview'
     template_name_suffix = '_update_form'
 
     def get_success_url(self):
@@ -58,6 +55,15 @@ class ProductUpdateView(UpdateView):
             'shopapp:product_details',
             kwargs={"pk": self.object.pk}
         )
+
+    # def form_valid(self, form):
+    #     response = super().form_valid(form)
+    #     for image in form.files.getlist("images"):
+    #         ProductImage.objects.create(
+    #             product=self.object,
+    #             image=image,
+    #         )
+    #     return response
 
 
 class ProductDeleteView(DeleteView):
@@ -155,3 +161,21 @@ class RegisterView(CreateView):
         return response
 
 
+class FooBarView(View):
+    def get(self, request: HttpRequest) -> JsonResponse:
+        return JsonResponse({"foo": "bar", "spam": "eggs"})
+
+
+class ProductsDataExportView(View):
+    def get(self, request: HttpRequest) -> JsonResponse:
+        products = Product.objects.order_by('pk').all()
+        products_data = [
+            {
+                "pk": product.pk,
+                "name": product.name,
+                "price": product.price,
+                "archive": product.archived,
+            }
+            for product in products
+        ]
+        return JsonResponse({"products": products_data})
