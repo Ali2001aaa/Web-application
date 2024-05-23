@@ -18,6 +18,7 @@ from .views import (
     RegisterView,
     FooBarView,
     ProductsDataExportView,
+    HelloView,
 )
 
 app_name = 'shopapp'
@@ -49,5 +50,6 @@ urlpatterns = [
     path("about-me", AboutMeView.as_view(), name='about-me'),
     path("register", RegisterView.as_view(), name='register'),
     path("foo-bar", FooBarView.as_view(), name='foo-bar'),
+    path("hello/", HelloView.as_view(), name='hello'),
 
 ]

@@ -11,6 +11,7 @@ from timeit import default_timer
 from django.views.generic import CreateView, ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
 from .models import Product, Order, Profile, ProductImage
 from .forms import ProductForm
+from django.utils.translation import gettext_lazy as _, ngettext
 
 
 class ShopIndexView(View):
@@ -23,6 +24,7 @@ class ShopIndexView(View):
         context = {
             "time_running": default_timer(),
             "products": products,
+            "items": 1,
         }
         return render(request, 'shopapp/shop-index.html', context=context)
 
@@ -179,3 +181,21 @@ class ProductsDataExportView(View):
             for product in products
         ]
         return JsonResponse({"products": products_data})
+
+
+class HelloView(View):
+    welcome_message = _("Welcome!")
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        items_str = request.GET.get('items') or 0
+        items = int(items_str)
+        products_line = ngettext(
+            'one product',
+            '{count} products',
+            items,
+        )
+        products_line = products_line.format(count=items)
+        return HttpResponse(
+            f"<h1>{self.welcome_message}</h1>"
+            f"\n<h2>{products_line}</h2>"
+        )
