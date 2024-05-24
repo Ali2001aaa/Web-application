@@ -1,5 +1,7 @@
 from django.contrib.auth.views import LoginView
 from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
 from .views import (
     ShopIndexView,
     ProductDetailsView,
@@ -19,12 +21,17 @@ from .views import (
     FooBarView,
     ProductsDataExportView,
     HelloView,
+    ProductViewSet,
 )
 
 app_name = 'shopapp'
 
+routers = DefaultRouter()
+routers.register('products', ProductViewSet)
+
 urlpatterns = [
     path("", ShopIndexView.as_view(), name='index'),
+    path('api/', include(routers.urls)),
     path("products", ProductsListView.as_view(), name='products_list'),
     path("products/create", ProductCreateView.as_view(), name='product_create'),
     path("products/export", ProductsDataExportView.as_view(), name='products-export'),
@@ -42,14 +49,14 @@ urlpatterns = [
         name='login'
     ),
     path("logout/", ShopLogoutView.as_view(), name='logout'),
-    path("cookie/get", get_cookie_view, name='cookie-get'),
-    path("cookie/set", set_cookie_view, name='cookie-set'),
-    path("session/get", get_session_view, name='session-get'),
-    path("session/set", set_session_view, name='session-set'),
-    path("session/set", set_session_view, name='session-set'),
     path("about-me", AboutMeView.as_view(), name='about-me'),
     path("register", RegisterView.as_view(), name='register'),
-    path("foo-bar", FooBarView.as_view(), name='foo-bar'),
-    path("hello/", HelloView.as_view(), name='hello'),
-
 ]
+
+# path("cookie/get", get_cookie_view, name='cookie-get'),
+# path("cookie/set", set_cookie_view, name='cookie-set'),
+# path("session/get", get_session_view, name='session-get'),
+# path("session/set", set_session_view, name='session-set'),
+# path("session/set", set_session_view, name='session-set'),
+# path("foo-bar", FooBarView.as_view(), name='foo-bar'),
+# path("hello/", HelloView.as_view(), name='hello'),

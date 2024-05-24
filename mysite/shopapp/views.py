@@ -1,18 +1,43 @@
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LogoutView
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect, JsonResponse
-from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, redirect, reverse, get_object_or_404
+from django.contrib.auth import authenticate, login
+from django.shortcuts import render, redirect, reverse
 from django.urls import reverse_lazy
 from django.views import View
-from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from timeit import default_timer
-from django.views.generic import CreateView, ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
-from .models import Product, Order, Profile, ProductImage
-from .forms import ProductForm
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
+from .models import Product, Order, Profile
 from django.utils.translation import gettext_lazy as _, ngettext
+from rest_framework.viewsets import ModelViewSet
+from .serializers import ProductSerializers
+from rest_framework.filters import SearchFilter, OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
 
+
+class ProductViewSet(ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializers
+    filter_backends = [
+        SearchFilter,
+        DjangoFilterBackend,
+        OrderingFilter,
+    ]
+    search_fields = ['name', 'description']
+    filterset_fields = [
+        'name',
+        'description',
+        'price',
+        'discount',
+        'archived'
+    ]
+    ordering_fields = [
+        'name',
+        'price',
+        'discount',
+    ]
 
 class ShopIndexView(View):
     def get(self, request: HttpRequest) -> HttpResponse:
