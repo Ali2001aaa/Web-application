@@ -11,3 +11,4 @@ class ArticlesListView(ListView):
         .select_related('author')
         .prefetch_related('articles')
     )
+
