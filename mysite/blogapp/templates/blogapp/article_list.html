@@ -1,0 +1,34 @@
+{% extends 'blogapp/blog-base.html' %}
+
+{% block title %}
+    Articles list
+{% endblock %}
+
+{% block body %}
+    <h1>Articles</h1>
+
+    {% if object_list %}
+        <div>
+            {% for article in object_list %}
+                <div>
+                    <p>Title {{ article.title }}</a></p>
+                    <p>Date of Publication: {{ article.pub_date }}</p>
+                    <p>Author: {{ article.author }}</p>
+                    <p>Category: {{ article.category }}</p>
+                <div>
+                    Tags in article:
+                </div>
+                <ul>
+                    {% for tag in article.tags.all %}
+                        <li>
+                            {{ tag.name }}
+                        </li>
+                    {% endfor %}
+                </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h3>No articles yet</h3>
+    {% endif %}
+{% endblock %}
